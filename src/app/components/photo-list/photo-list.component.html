@@ -1,0 +1,66 @@
+<div class="container">
+  <h2>Gestión de Fotos</h2>
+  
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Album ID</th>
+        <th>Título</th>
+        <th>Miniatura</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (photo of photos; track photo.id) {
+        <tr>
+          <td>{{ photo.id }}</td>
+          <td>{{ photo.albumId }}</td>
+          <td>{{ photo.title }}</td>
+          <td><img [src]="photo.thumbnailUrl" [alt]="photo.title" width="50"></td>
+          <td>
+            <button (click)="editPhoto(photo)" class="btn-edit">Editar</button>
+            <button (click)="deletePhoto(photo.id)" class="btn-delete">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Nuevo</td>
+        <td><input [(ngModel)]="newPhoto.albumId" type="number" placeholder="Album ID"></td>
+        <td><input [(ngModel)]="newPhoto.title" placeholder="Título"></td>
+        <td><input [(ngModel)]="newPhoto.thumbnailUrl" placeholder="URL miniatura"></td>
+        <td><button (click)="addPhoto()" class="btn-add">Agregar</button></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  @if (editingPhoto) {
+    <div class="modal">
+      <div class="modal-content">
+        <h3>Editar Foto</h3>
+        <div class="form-group">
+          <label>Album ID:</label>
+          <input [(ngModel)]="editingPhoto.albumId" type="number">
+        </div>
+        <div class="form-group">
+          <label>Título:</label>
+          <input [(ngModel)]="editingPhoto.title">
+        </div>
+        <div class="form-group">
+          <label>URL:</label>
+          <input [(ngModel)]="editingPhoto.url">
+        </div>
+        <div class="form-group">
+          <label>URL Miniatura:</label>
+          <input [(ngModel)]="editingPhoto.thumbnailUrl">
+        </div>
+        <div class="modal-actions">
+          <button (click)="updatePhoto()" class="btn-save">Guardar</button>
+          <button (click)="cancelEdit()" class="btn-cancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

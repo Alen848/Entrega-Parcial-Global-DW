@@ -1,0 +1,76 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "dni": "45789321",
+      "firstName": "Mateo",
+      "lastName": "Fernández",
+      "email": "mateo.fernandez@universidad.edu",
+      "cohort": "2025A",
+      "status": "activo",
+      "gender": "masculino",
+      "address": "Av. Libertador 1542, Buenos Aires",
+      "phone": "11-4567-8901"
+    },
+    {
+      "id": "2",
+      "dni": "42156789",
+      "firstName": "Valentina",
+      "lastName": "Romero",
+      "email": "valentina.romero@universidad.edu",
+      "cohort": "2025B",
+      "status": "activo",
+      "gender": "femenino",
+      "address": "Calle San Martín 890, Córdoba",
+      "phone": "351-234-5678"
+    },
+    {
+      "id": "3",
+      "dni": "38945672",
+      "firstName": "Santiago",
+      "lastName": "López",
+      "email": "santiago.lopez@universidad.edu",
+      "cohort": "2025A",
+      "status": "activo",
+      "gender": "masculino",
+      "address": "Pasaje Belgrano 345, Rosario",
+      "phone": "341-876-5432"
+    },
+    {
+      "id": "4",
+      "dni": "41823456",
+      "firstName": "Catalina",
+      "lastName": "Morales",
+      "email": "catalina.morales@universidad.edu",
+      "cohort": "2024B",
+      "status": "inactivo",
+      "gender": "femenino",
+      "address": "Ruta 9 km 456, Mendoza",
+      "phone": "261-345-6789"
+    },
+    {
+      "id": "5",
+      "dni": "39567834",
+      "firstName": "Benjamín",
+      "lastName": "Silva",
+      "email": "benjamin.silva@universidad.edu",
+      "cohort": "2025A",
+      "status": "activo",
+      "gender": "masculino",
+      "address": "Diagonal Norte 2134, Mar del Plata",
+      "phone": "223-987-6543"
+    },
+    {
+      "id": "6",
+      "dni": "43291087",
+      "firstName": "Martina",
+      "lastName": "Castro",
+      "email": "martina.castro@universidad.edu",
+      "cohort": "2025B",
+      "status": "activo",
+      "gender": "femenino",
+      "address": "Boulevard Oroño 678, Santa Fe",
+      "phone": "342-654-3210"
+    }
+  ]
+}
