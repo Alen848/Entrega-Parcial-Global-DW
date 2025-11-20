@@ -24,15 +24,17 @@ export class PhotoListComponent implements OnInit {
 
   loadPhotos(): void {
     this.apiService.getPhotos().subscribe(photos => {
-      this.photos = photos.slice(0, 10);
+      this.photos = photos;
     });
   }
 
   addPhoto(): void {
-    this.apiService.createPhoto(this.newPhoto).subscribe(photo => {
-      this.photos.unshift(photo);
-      this.newPhoto = { albumId: 1, id: 0, title: '', url: '', thumbnailUrl: '' };
-    });
+    if (this.newPhoto.title.trim() && this.newPhoto.thumbnailUrl.trim()) {
+      this.apiService.createPhoto(this.newPhoto).subscribe(photo => {
+        this.photos.unshift(photo);
+        this.resetNewPhotoForm();
+      });
+    }
   }
 
   editPhoto(photo: Photo): void {
@@ -46,18 +48,30 @@ export class PhotoListComponent implements OnInit {
         if (index !== -1) {
           this.photos[index] = updatedPhoto;
         }
-        this.editingPhoto = null;
+        this.cancelEdit();
       });
     }
   }
 
   deletePhoto(id: number): void {
-    this.apiService.deletePhoto(id).subscribe(() => {
-      this.photos = this.photos.filter(photo => photo.id !== id);
-    });
+    if (confirm('¿Estás seguro de que deseas eliminar esta foto?')) {
+      this.apiService.deletePhoto(id).subscribe(() => {
+        this.photos = this.photos.filter(photo => photo.id !== id);
+      });
+    }
   }
 
   cancelEdit(): void {
     this.editingPhoto = null;
+  }
+
+  private resetNewPhotoForm(): void {
+    this.newPhoto = { 
+      albumId: 1, 
+      id: 0, 
+      title: '', 
+      url: '', 
+      thumbnailUrl: '' 
+    };
   }
 }

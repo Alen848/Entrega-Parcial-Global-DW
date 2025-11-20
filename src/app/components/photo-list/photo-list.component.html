@@ -1,8 +1,8 @@
-<div class="container">
+<div class="container mt-4">
   <h2>Gestión de Fotos</h2>
   
-  <table class="table">
-    <thead>
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
       <tr>
         <th>ID</th>
         <th>Album ID</th>
@@ -11,54 +11,118 @@
         <th>Acciones</th>
       </tr>
     </thead>
+    
     <tbody>
       @for (photo of photos; track photo.id) {
         <tr>
           <td>{{ photo.id }}</td>
           <td>{{ photo.albumId }}</td>
           <td>{{ photo.title }}</td>
-          <td><img [src]="photo.thumbnailUrl" [alt]="photo.title" width="50"></td>
           <td>
-            <button (click)="editPhoto(photo)" class="btn-edit">Editar</button>
-            <button (click)="deletePhoto(photo.id)" class="btn-delete">Eliminar</button>
+            <img [src]="photo.thumbnailUrl" [alt]="photo.title" width="50" class="img-thumbnail">
+          </td>
+          <td>
+            <button (click)="editPhoto(photo)" class="btn btn-warning btn-sm me-1">
+              Editar
+            </button>
+            <button (click)="deletePhoto(photo.id)" class="btn btn-danger btn-sm">
+              Eliminar
+            </button>
           </td>
         </tr>
       }
     </tbody>
+    
     <tfoot>
-      <tr>
-        <td>Nuevo</td>
-        <td><input [(ngModel)]="newPhoto.albumId" type="number" placeholder="Album ID"></td>
-        <td><input [(ngModel)]="newPhoto.title" placeholder="Título"></td>
-        <td><input [(ngModel)]="newPhoto.thumbnailUrl" placeholder="URL miniatura"></td>
-        <td><button (click)="addPhoto()" class="btn-add">Agregar</button></td>
+      <tr class="bg-light">
+        <td><strong>Nuevo:</strong></td>
+        <td>
+          <input 
+            [(ngModel)]="newPhoto.albumId" 
+            type="number" 
+            placeholder="Album ID" 
+            class="form-control form-control-sm"
+          >
+        </td>
+        <td>
+          <input 
+            [(ngModel)]="newPhoto.title" 
+            placeholder="Título" 
+            class="form-control form-control-sm"
+          >
+        </td>
+        <td>
+          <input 
+            [(ngModel)]="newPhoto.thumbnailUrl" 
+            placeholder="URL miniatura" 
+            class="form-control form-control-sm"
+          >
+        </td>
+        <td>
+          <button (click)="addPhoto()" class="btn btn-success btn-sm">
+            Agregar
+          </button>
+        </td>
       </tr>
     </tfoot>
   </table>
 
   @if (editingPhoto) {
-    <div class="modal">
-      <div class="modal-content">
-        <h3>Editar Foto</h3>
-        <div class="form-group">
-          <label>Album ID:</label>
-          <input [(ngModel)]="editingPhoto.albumId" type="number">
-        </div>
-        <div class="form-group">
-          <label>Título:</label>
-          <input [(ngModel)]="editingPhoto.title">
-        </div>
-        <div class="form-group">
-          <label>URL:</label>
-          <input [(ngModel)]="editingPhoto.url">
-        </div>
-        <div class="form-group">
-          <label>URL Miniatura:</label>
-          <input [(ngModel)]="editingPhoto.thumbnailUrl">
-        </div>
-        <div class="modal-actions">
-          <button (click)="updatePhoto()" class="btn-save">Guardar</button>
-          <button (click)="cancelEdit()" class="btn-cancel">Cancelar</button>
+    <div class="modal fade show d-block" style="background-color: rgba(0,0,0,0.5)" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Editar Foto</h5>
+            <button type="button" class="btn-close" (click)="cancelEdit()"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Album ID:</label>
+              <input 
+                [(ngModel)]="editingPhoto.albumId" 
+                type="number" 
+                class="form-control"
+              >
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Título:</label>
+              <input 
+                [(ngModel)]="editingPhoto.title" 
+                class="form-control"
+              >
+            </div>
+            <div class="mb-3">
+              <label class="form-label">URL Completa:</label>
+              <input 
+                [(ngModel)]="editingPhoto.url" 
+                class="form-control"
+              >
+            </div>
+            <div class="mb-3">
+              <label class="form-label">URL Miniatura:</label>
+              <input 
+                [(ngModel)]="editingPhoto.thumbnailUrl" 
+                class="form-control"
+              >
+            </div>
+            
+            @if (editingPhoto.thumbnailUrl) {
+              <div class="mb-3">
+                <label class="form-label">Vista previa:</label>
+                <div>
+                  <img [src]="editingPhoto.thumbnailUrl" [alt]="editingPhoto.title" width="100" class="img-thumbnail">
+                </div>
+              </div>
+            }
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-primary" (click)="updatePhoto()">
+              Guardar Cambios
+            </button>
+          </div>
         </div>
       </div>
     </div>
